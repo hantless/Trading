@@ -1,0 +1,14 @@
+//@version=5
+indicator("RSI 7 - HORIIZONFX", overlay=true)
+
+// Calcul du RSI
+rsiValue = ta.rsi(close, 7)
+
+// Déterminer la couleur
+rsiColor = (rsiValue > 80 or rsiValue < 25) ? color.red : color.green
+
+// Créer la table (une seule fois)
+var table rsiTable = table.new(position=position.top_right, columns=1, rows=1, border_width=0)
+
+// Mettre à jour la cellule avec la valeur du RSI
+table.cell(rsiTable, 0, 0, text="RSI 7 : " + str.tostring(rsiValue, "#.##"), text_color=rsiColor, text_size=size.large, bgcolor=color.new(color.black, 0))
